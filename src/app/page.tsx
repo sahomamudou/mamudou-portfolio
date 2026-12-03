@@ -7,8 +7,8 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Classes />
       <Work />
+      <Classes />
       <Experience />
       <Testimonials />
       <Faq />

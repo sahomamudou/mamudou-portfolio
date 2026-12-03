@@ -21,7 +21,7 @@
   --accent-2: #4338ca; /* indigo */
   --primary: #0f766e; /* button background */
   --primary-ink: #ffffff;
-  --glow-a: rgb(45 212 191 / 0.22);
+  --glow-a: rgb(45 212 191 / 0.1);
   --grid: rgb(7 18 15 / 0.05);
   --code-bg: #0b1a17;
 }
@@ -124,7 +124,7 @@ body {
   z-index: -1;
   border-radius: inherit;
   background: radial-gradient(
-    420px circle at var(--x, 50%) var(--y, -100%),
+    320px circle at var(--x, 50%) var(--y, -100%),
     var(--glow-a),
     transparent 45%
   );

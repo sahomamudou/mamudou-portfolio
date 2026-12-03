@@ -203,7 +203,7 @@ export function Classes() {
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <SectionHeading
-            index="03"
+            index="04"
             label="classes"
             title={<>Learn to code with <span className="text-gradient">private classes.</span></>}
             description={classes.intro}
@@ -350,7 +350,7 @@ export function Work() {
   return (
     <Container id="work" label="Work">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading index="04" label="work" title="Selected work" description="Real-world systems I support in the field, and projects I've built and shipped." />
+        <SectionHeading index="03" label="work" title="Selected work" description="Real-world systems I support in the field, and projects I've built and shipped." />
         <Reveal className="mb-12">
           <Link
             href="/work"

@@ -21,7 +21,7 @@ function useScrollState(onHome: boolean) {
       let current = "";
       for (const item of nav) {
         const el = document.getElementById(item.section);
-        if (el && el.offsetTop <= marker) current = item.section;
+        if (el && el.offsetTop <= marker && marker < el.offsetTop + el.offsetHeight) current = item.section;
       }
       setSection(current);
     };
