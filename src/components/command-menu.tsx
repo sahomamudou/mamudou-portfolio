@@ -14,7 +14,7 @@ const actions: Action[] = [
   { id: "home", label: "Home", group: "Navigate", icon: Hash, to: "/" },
   ...nav.map((s) => ({ id: s.section, label: s.label, group: "Navigate", icon: Hash, to: s.href })),
   ...work.map((p) => ({ id: `work-${p.slug}`, label: p.title, group: "Case studies", icon: Briefcase, to: `/work/${p.slug}` })),
-  { id: "book", label: "Book a private class", group: "Actions", icon: GraduationCap, to: "/#book-class" },
+  { id: "book", label: "Book a private class", group: "Actions", icon: GraduationCap, to: "/classes#book" },
   { id: "copy", label: "Copy email address", group: "Actions", icon: Copy },
   { id: "theme", label: "Toggle light / dark theme", group: "Actions", icon: Moon },
   ...socials.map((s) => ({ id: s.icon, label: `Open ${s.label}`, group: "Links", icon: ExternalLink, href: s.href })),

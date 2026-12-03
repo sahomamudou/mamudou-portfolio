@@ -26,7 +26,7 @@ export const nav = [
   { label: "About", href: "/#about", section: "about" },
   { label: "Work", href: "/work", section: "work" },
   { label: "Videos", href: "/videos", section: "videos" },
-  { label: "Classes", href: "/#classes", section: "classes" },
+  { label: "Classes", href: "/classes", section: "classes" },
   { label: "Testimonials", href: "/#testimonials", section: "testimonials" },
   { label: "Contact", href: "/#contact", section: "contact" },
 ] as const;
@@ -89,6 +89,8 @@ export const services = [
 ] as const;
 
 // EDIT: adjust formats and tracks to match exactly what you offer
+// Private classes. Shown as a teaser on the home page and in full on /classes.
+// EDIT: check every answer and lesson list so it matches how you actually teach.
 export const classes = {
   intro:
     "Learn to build real websites and apps with a patient, practical teacher. Lessons are tailored to your level, and we learn by building projects together.",
@@ -96,17 +98,109 @@ export const classes = {
     {
       title: "One-to-one lessons",
       text: "Personal sessions focused entirely on your goals and pace. Ideal for beginners or anyone stuck on a specific topic.",
+      bookMessage: "Hi Mamudou, I'm interested in one-to-one coding lessons.",
+      points: ["The whole lesson is about you", "Move as fast or as slow as you need", "Bring your own project or questions"],
     },
     {
       title: "Small-group classes",
       text: "Learn alongside a few other students, work on shared projects and keep each other motivated.",
+      bookMessage: "Hi Mamudou, I'm interested in small-group coding classes.",
+      points: ["Learn with friends or classmates", "Team projects, like real work", "Keep each other motivated"],
     },
   ],
+  // Who the classes are for
+  audience: [
+    {
+      title: "Complete beginners",
+      text: "Never written code? We start from zero: how websites work, your first HTML page, and the tools developers use.",
+    },
+    {
+      title: "Students who want more",
+      text: "Learning at school, university or a bootcamp and want extra help, more practice or a second explanation.",
+    },
+    {
+      title: "Ready for the next step",
+      text: "Know HTML and CSS and want to get confident with JavaScript, React and building complete projects.",
+    },
+  ],
+  // Lesson plan. `build` is the project you finish each track with.
   tracks: [
-    { title: "Web foundations", text: "HTML, CSS and responsive layouts" },
-    { title: "JavaScript essentials", text: "Logic, the DOM and working with APIs" },
-    { title: "React & modern frontend", text: "Components, state and Tailwind CSS" },
-    { title: "Build & deploy", text: "Ship a real project with Git and Vercel" },
+    {
+      title: "Web foundations",
+      text: "HTML, CSS and responsive layouts",
+      lessons: [
+        "How the web works: browsers, servers and URLs",
+        "HTML structure, text, links, images and forms",
+        "CSS: colours, fonts, spacing and the box model",
+        "Flexbox and Grid layouts",
+        "Responsive design for phones and laptops",
+      ],
+      build: "A personal profile page that looks good on any phone",
+    },
+    {
+      title: "JavaScript essentials",
+      text: "Logic, the DOM and working with APIs",
+      lessons: [
+        "Variables, conditions, loops and functions",
+        "Arrays and objects",
+        "Changing the page with the DOM and events",
+        "Fetching data from an API",
+        "Debugging with the browser's developer tools",
+      ],
+      build: "A dalasi currency converter or a quiz app",
+    },
+    {
+      title: "React & modern frontend",
+      text: "Components, state and Tailwind CSS",
+      lessons: [
+        "Components and props",
+        "State and handling user input",
+        "Lists, forms and loading data",
+        "Styling quickly with Tailwind CSS",
+        "Structuring a real project",
+      ],
+      build: "A product list for a local shop, with search and a cart",
+    },
+    {
+      title: "Build & deploy",
+      text: "Ship a real project with Git and Vercel",
+      lessons: [
+        "Saving your work with Git",
+        "Sharing code on GitHub",
+        "Putting your site online with Vercel",
+        "Writing a good README for your portfolio",
+      ],
+      build: "Your own project, live on the internet with its own link",
+    },
+  ],
+  // How booking works
+  steps: [
+    { title: "Send a message", text: "Message me on WhatsApp or use the contact form. Tell me your level and what you want to learn." },
+    { title: "Quick chat", text: "We talk about your goals and where you are now, so the lessons start at the right level." },
+    { title: "Pick a schedule", text: "Choose one-to-one or a small group, and we agree on days and times that suit you." },
+    { title: "Learn by building", text: "Every lesson ends with something that works. You get practice tasks and feedback on your code." },
+  ],
+  faq: [
+    {
+      q: "How much do classes cost?",
+      a: "It depends on the format (one-to-one or group) and how many lessons you want. Send me a message on WhatsApp and I'll give you a clear price.",
+    },
+    {
+      q: "Do I need any experience?",
+      a: "No. Many students start from zero. If you already know some code, we skip what you know and start where you are.",
+    },
+    {
+      q: "What do I need?",
+      a: "A computer (laptop or desktop) and an internet connection. A phone isn't enough for coding. I'll help you install the free tools you need.",
+    },
+    {
+      q: "Which languages do you teach in?",
+      a: "English, and I can also explain things in Mandinka or Wolof when that helps.",
+    },
+    {
+      q: "Can I learn something that isn't on the list?",
+      a: "Yes. If you have a school project, an idea for an app or a topic you're stuck on, tell me and we'll plan lessons around it.",
+    },
   ],
 };
 

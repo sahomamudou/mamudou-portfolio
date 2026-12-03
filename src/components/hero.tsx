@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { CodeCard, CountUp, LocalTime } from "@/components/interactive";
 import { profile, stats } from "@/content/site";
@@ -31,13 +32,13 @@ export function Hero() {
               View my work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
-            <a
-              href="#book-class"
+            <Link
+              href="/classes"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-6 py-3.5 font-bold backdrop-blur transition hover:border-accent/50"
             >
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               Book a class
-            </a>
+            </Link>
           </div>
 
           <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-6">

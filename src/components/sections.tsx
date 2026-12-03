@@ -228,13 +228,13 @@ export function Classes() {
               <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
               Book on WhatsApp
             </a>
-            <a
-              href="#book-class"
+            <Link
+              href="/classes"
               className="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3.5 font-bold transition-colors hover:border-accent/50 hover:text-accent"
             >
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              Send a message
-            </a>
+              Lessons &amp; details
+            </Link>
           </Reveal>
         </div>
 
