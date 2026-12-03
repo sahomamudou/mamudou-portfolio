@@ -28,12 +28,15 @@ export const nav = [
   { label: "Classes", href: "/classes", section: "classes" },
   { label: "Learn", href: "/learn", section: "learn" },
   { label: "Videos", href: "/videos", section: "videos" },
+  { label: "Notes", href: "/notes", section: "notes" },
 ] as const;
 
 // Every page, for the footer and the Ctrl+K menu
 export const allPages = [
   { label: "Home", href: "/" },
   ...nav.map(({ label, href }) => ({ label, href })),
+  { label: "Now", href: "/now" },
+  { label: "Uses", href: "/uses" },
   { label: "Testimonials", href: "/#testimonials" },
   { label: "Contact", href: "/#contact" },
 ];
