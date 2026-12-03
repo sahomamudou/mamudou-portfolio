@@ -14,7 +14,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { FaGithub as Github } from "react-icons/fa6";
+import { FaGithub as Github, FaWhatsapp } from "react-icons/fa6";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton, GlowCard, LocalTime } from "@/components/interactive";
 import { Reveal } from "@/components/reveal";
@@ -33,6 +33,7 @@ import {
   stack,
   testimonials,
   testimonialsSource,
+  whatsapp,
 } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -217,13 +218,22 @@ export function Classes() {
               </Reveal>
             ))}
           </div>
-          <Reveal>
+          <Reveal className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={whatsapp.withMessage("Hi Mamudou, I'm interested in private coding classes.")}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-primary-ink transition hover:brightness-110"
+            >
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+              Book on WhatsApp
+            </a>
             <a
               href="#book-class"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-primary-ink transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3.5 font-bold transition-colors hover:border-accent/50 hover:text-accent"
             >
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              Book a class
+              Send a message
             </a>
           </Reveal>
         </div>
@@ -678,6 +688,16 @@ export function Contact() {
                   </a>
                   <CopyButton value={profile.email} label="Copy email address" />
                 </div>
+                <a
+                  href={whatsapp.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-border bg-surface px-4 py-2.5 font-semibold transition-colors hover:border-accent/50 hover:text-accent"
+                >
+                  <FaWhatsapp className="h-5 w-5 text-accent" aria-hidden="true" />
+                  WhatsApp {whatsapp.number}
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
                 <p className="mt-6 flex items-center gap-2 text-sm text-subtle">
                   <MapPin className="h-4 w-4" aria-hidden="true" /> {profile.location} · <LocalTime /> local time
                 </p>

@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // YouTube video thumbnails on /videos
+  images: { remotePatterns: [new URL("https://i.ytimg.com/vi/**")] },
   turbopack: {
     rules: {
       "*.css": {

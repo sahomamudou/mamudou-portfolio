@@ -25,12 +25,23 @@ export const profile = {
 export const nav = [
   { label: "About", href: "/#about", section: "about" },
   { label: "Work", href: "/work", section: "work" },
+  { label: "Videos", href: "/videos", section: "videos" },
   { label: "Classes", href: "/#classes", section: "classes" },
   { label: "Testimonials", href: "/#testimonials", section: "testimonials" },
   { label: "Contact", href: "/#contact", section: "contact" },
 ] as const;
 
+// WhatsApp: `number` is shown to people, `link` opens a chat (wa.me needs the digits only)
+const whatsappDigits = "2205895636";
+export const whatsapp = {
+  number: "+220 589 5636",
+  link: `https://wa.me/${whatsappDigits}`,
+  /** Chat link with a message already typed in, e.g. for booking a class */
+  withMessage: (text: string) => `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`,
+};
+
 export const socials = [
+  { label: "WhatsApp", href: `https://wa.me/${whatsappDigits}`, icon: "whatsapp" },
   { label: "GitHub", href: "https://github.com/sahomamudou", icon: "github" },
   {
     label: "LinkedIn",
@@ -392,7 +403,7 @@ export const faq = [
   },
   {
     q: "How do I book a class?",
-    a: "Use the contact form and choose “Private coding classes”. Tell me your level and goals, and we'll agree on a schedule that works for you.",
+    a: "Message me on WhatsApp (+220 589 5636) or use the contact form and choose “Private coding classes”. Tell me your level and goals, and we'll agree on a schedule that works for you.",
   },
   {
     q: "What do I need to start learning?",
@@ -402,6 +413,23 @@ export const faq = [
 
 export const contact = {
   formEndpoint: "https://formspree.io/f/xjkneerw",
+};
+
+// Videos are hosted on YouTube and shown on /videos.
+// To switch the page on: paste your channel ID below (YouTube > Settings > Advanced settings,
+// starts with "UC"). New uploads then appear on the site automatically within about an hour.
+// Optional: add playlists to use them as filters on the page, e.g.
+//   { label: "JavaScript", id: "PLxxxxxxxx" }   (the id is the part after "list=" in a playlist link)
+export const videos = {
+  channelId: null as string | null,
+  channelUrl: null as string | null, // e.g. "https://www.youtube.com/@mamudousaho"
+  playlists: [] as { label: string; id: string }[],
+  // What visitors are told is coming while the channel is empty
+  comingSoon: [
+    { title: "Coding tutorials", text: "Short, practical lessons on HTML, CSS, JavaScript and React." },
+    { title: "Project walkthroughs", text: "How real projects are planned, built and shipped, step by step." },
+    { title: "Tips for beginners", text: "Quick answers to the questions my students ask most." },
+  ],
 };
 
 // Boutique.gm as a case study (the home page shows its own larger block, see `boutique`)
