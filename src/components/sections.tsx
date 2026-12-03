@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,6 +18,7 @@ import { FaGithub as Github } from "react-icons/fa6";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton, GlowCard, LocalTime } from "@/components/interactive";
 import { Reveal } from "@/components/reveal";
+import { BrowserFrame, Chip, Container, Initials, RoleBadge, SectionHeading, TechList } from "@/components/ui";
 import { SocialLinks } from "@/components/social-links";
 import {
   boutique,
@@ -35,46 +37,6 @@ import {
 import { cn } from "@/lib/utils";
 
 const github = socials.find((s) => s.icon === "github")!.href;
-
-function SectionHeading({
-  index,
-  label,
-  title,
-  description,
-  align = "left",
-}: {
-  index: string;
-  label: string;
-  title: React.ReactNode;
-  description?: string;
-  align?: "left" | "center";
-}) {
-  return (
-    <Reveal className={cn("mb-12 max-w-2xl", align === "center" && "mx-auto text-center")}>
-      <p className="font-mono text-sm text-accent">
-        {index}. <span className="text-subtle">{label}</span>
-      </p>
-      <h2 className="mt-3 text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl">{title}</h2>
-      {description && <p className="mt-4 text-lg leading-relaxed text-muted">{description}</p>}
-    </Reveal>
-  );
-}
-
-function Chip({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium">
-      {children}
-    </span>
-  );
-}
-
-function Container({ id, label, children, className }: { id?: string; label: string; children: React.ReactNode; className?: string }) {
-  return (
-    <section id={id} aria-label={label} className={cn("mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28", className)}>
-      {children}
-    </section>
-  );
-}
 
 export function About() {
   return (
@@ -292,18 +254,6 @@ export function Classes() {
   );
 }
 
-function TechList({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-2" aria-label="Technologies used">
-      {items.map((t) => (
-        <li key={t} className="rounded-md bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent">
-          {t}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function BoutiqueCaseStudy() {
   return (
     <Reveal>
@@ -332,6 +282,12 @@ function BoutiqueCaseStudy() {
               >
                 Visit boutique.gm <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
+              <Link
+                href="/work/boutique-gm"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border px-4 py-2.5 text-sm font-bold transition hover:border-accent/50"
+              >
+                Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
             </div>
             <ul className="space-y-2.5 lg:pb-1">
@@ -344,23 +300,13 @@ function BoutiqueCaseStudy() {
             </ul>
           </div>
 
-          {/* Product screenshot in a browser frame */}
-          <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-black/10">
-            <div className="flex items-center gap-2 border-b border-border bg-surface px-4 py-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              <span className="ml-3 truncate rounded-md bg-background px-3 py-0.5 font-mono text-xs text-subtle">
-                demo.boutique.gm/dashboard
-              </span>
-            </div>
-            <Image
+          <div className="mt-8">
+            <BrowserFrame
               src={boutique.screenshot.src}
               alt={boutique.screenshot.alt}
               width={boutique.screenshot.width}
               height={boutique.screenshot.height}
-              sizes="(min-width: 1280px) 1100px, 100vw"
-              className="h-auto w-full"
+              address="demo.boutique.gm/dashboard"
             />
           </div>
 
@@ -389,16 +335,6 @@ function BoutiqueCaseStudy() {
   );
 }
 
-function RoleBadge({ role }: { role: string }) {
-  return (
-    <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-md border border-border px-2 py-0.5 text-xs font-semibold text-muted">
-      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-      <span className="sr-only">My role: </span>
-      {role}
-    </p>
-  );
-}
-
 export function Work() {
   const [featured, ...rest] = projects;
   return (
@@ -406,15 +342,12 @@ export function Work() {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading index="04" label="work" title="Selected work" description="Real-world systems I support in the field, and projects I've built and shipped." />
         <Reveal className="mb-12">
-          <a
-            href={github}
-            target="_blank"
-            rel="noreferrer noopener"
+          <Link
+            href="/work"
             className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-bold transition hover:border-accent/50"
           >
-            <Github className="h-4 w-4" aria-hidden="true" />
-            All projects on GitHub
-          </a>
+            View all work <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </Reveal>
       </div>
 
@@ -443,12 +376,18 @@ export function Work() {
               <TechList items={featured.tech} />
             </div>
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
+              <Link
+                href={`/work/${featured.slug}`}
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-ink transition hover:brightness-110"
+              >
+                Read case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               {featured.href ? (
                 <a
                   href={featured.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 rounded-xl bg-foreground px-5 py-3 text-sm font-bold text-background"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-bold"
                 >
                   {featured.linkLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -472,7 +411,7 @@ export function Work() {
         {rest.map((project, i) => (
           <li key={project.title}>
             <Reveal delay={i * 80} className="h-full">
-              <a href={project.href} target="_blank" rel="noreferrer noopener" className="group block h-full">
+              <Link href={`/work/${project.slug}`} className="group block h-full">
                 <GlowCard className="flex h-full flex-col overflow-hidden transition-colors group-hover:border-accent/40">
                   <div className="relative aspect-[2.15/1] overflow-hidden border-b border-border">
                     <Image
@@ -490,7 +429,7 @@ export function Work() {
                         <h3 className="mt-1 text-lg font-bold">{project.title}</h3>
                         <RoleBadge role={project.role} />
                       </div>
-                      <ArrowUpRight className="h-5 w-5 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" aria-hidden="true" />
+                      <ArrowRight className="h-5 w-5 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true" />
                     </div>
                     <p className="mt-2 mb-5 text-sm leading-relaxed text-muted">{project.description}</p>
                     <div className="mt-auto">
@@ -498,7 +437,7 @@ export function Work() {
                     </div>
                   </div>
                 </GlowCard>
-              </a>
+              </Link>
             </Reveal>
           </li>
         ))}
@@ -572,18 +511,6 @@ export function Experience() {
         </ul>
       </Reveal>
     </Container>
-  );
-}
-
-function Initials({ name }: { name: string }) {
-  return (
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2dd4bf] to-[#6366f1] text-sm font-bold text-white">
-      {name
-        .split(" ")
-        .map((p) => p[0])
-        .join("")
-        .slice(0, 2)}
-    </span>
   );
 }
 

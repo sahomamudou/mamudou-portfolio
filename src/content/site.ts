@@ -20,13 +20,14 @@ export const profile = {
   resume: null as string | null,
 };
 
+// Main navigation. `section` is the matching section id on the home page (used to highlight
+// the link while scrolling there); `href` is where the link goes from any page.
 export const nav = [
-  { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "classes", label: "Classes" },
-  { id: "work", label: "Work" },
-  { id: "testimonials", label: "Testimonials" },
-  { id: "contact", label: "Contact" },
+  { label: "About", href: "/#about", section: "about" },
+  { label: "Work", href: "/work", section: "work" },
+  { label: "Classes", href: "/#classes", section: "classes" },
+  { label: "Testimonials", href: "/#testimonials", section: "testimonials" },
+  { label: "Contact", href: "/#contact", section: "contact" },
 ] as const;
 
 export const socials = [
@@ -131,25 +132,57 @@ export const boutique = {
 };
 
 export type Project = {
+  slug: string; // URL of the case study: /work/<slug>
   title: string;
   category: string;
   role: string; // what I did, shown as a badge (be precise for team projects)
-  description: string;
+  description: string; // short summary for cards
   image: string;
-  // Leave href out for private apps (e.g. behind a client login): the card shows `privateNote` instead
-  href?: string;
+  imageSize: { width: number; height: number };
+  href?: string; // public link; leave out for private apps
   linkLabel?: string;
-  privateNote?: string;
+  privateNote?: string; // shown instead of a link when there is no public URL
   repo?: string;
   tech: string[];
+  // Case-study page
+  client: string;
+  team: string;
+  status: string;
+  overview: string;
+  challenge: string;
+  contributions: string[];
+  features: string[];
+  outcome?: string[];
+  gallery?: { src: string; alt: string; caption: string; span?: string }[];
 };
 
 // The first project is featured as the large card
 export const projects: Project[] = [
   {
+    slug: "nixtone-tracker",
     title: "Nixtone Tracker",
     category: "Web app · Client project",
     role: "Designed & built",
+    imageSize: { width: 1600, height: 736 },
+    client: "Nixtone Architects +",
+    team: "Solo project",
+    status: "Private client app",
+    overview:
+      "Nixtone Tracker is a private web app I designed and built for Nixtone Architects +, an architecture firm in The Gambia. It brings the money side of their building projects into one place.",
+    challenge:
+      "On a building project, money moves in many directions: clients pay in instalments, workers are paid, materials are bought and small site expenses add up. The firm needed one place to see, for every active project, what was agreed, what has been received, what has been spent and what is left.",
+    contributions: [
+      "Designed the interface and the way projects, payments and expenses fit together",
+      "Built the whole app with Next.js, from dashboard to data entry",
+      "Turned raw payments and expenses into clear totals and budget bars",
+    ],
+    features: [
+      "Dashboard with contract value, money received, money spent and balance in hand",
+      "\"Where the money went\": labour and materials spending against each budget",
+      "Record client payments in one click",
+      "Sections for projects, payments, expenses, workers, materials, site log and users",
+      "Light and dark themes",
+    ],
     description:
       "A project, money and site tracking system for Nixtone Architects +. It follows contract value, client payments, workers, materials and site expenses across active projects, and shows exactly where the money went against each budget.",
     image: "/projects/nixtone-tracker.jpg",
@@ -157,9 +190,28 @@ export const projects: Project[] = [
     tech: ["Next.js", "Dashboard", "Budget tracking"],
   },
   {
+    slug: "saitaf-travel",
     title: "SAITAF Travel & Tours",
     category: "Website · JCC team project",
     role: "Built the CMS",
+    imageSize: { width: 1600, height: 740 },
+    client: "SAITAF Travel & Tours",
+    team: "JassehCodeCamp team",
+    status: "Live",
+    overview:
+      "SAITAF Travel & Tours is a Gambian travel agency specialising in Umrah pilgrimages. The JCC team built its website, and I built the content management system behind it.",
+    challenge:
+      "Packages, prices and services change from season to season. The agency needed to keep its own website up to date without asking a developer every time.",
+    contributions: [
+      "Built the CMS the agency uses to manage its content",
+      "Worked with the JCC team on the Next.js website",
+    ],
+    features: [
+      "Umrah packages: Economy, Premium and Family",
+      "Services: air tickets, hotel bookings, visa services and airport transfers",
+      "About, destinations and contact pages",
+      "Client testimonials and a WhatsApp contact button",
+    ],
     description:
       "Website for a Gambian Umrah and travel agency: packages, destinations, air tickets, hotels and visa services. I built the content management system the agency uses to keep it up to date.",
     image: "/projects/saitaf.jpg",
@@ -168,9 +220,29 @@ export const projects: Project[] = [
     tech: ["Next.js", "CMS"],
   },
   {
+    slug: "felcba",
     title: "FELCBA",
     category: "Website · JCC team project",
     role: "Built the CMS",
+    imageSize: { width: 1600, height: 734 },
+    client: "Federation of ECOWAS Licensed Customs Brokers Associations",
+    team: "JassehCodeCamp team",
+    status: "Live",
+    overview:
+      "FELCBA unites licensed customs brokers across the ECOWAS region. The JCC team built its website, and I built the CMS behind it.",
+    challenge:
+      "A regional federation publishes a steady stream of news, events and resources for members in many countries, so its content has to be easy for staff to update.",
+    contributions: [
+      "Built the CMS behind the site's content",
+      "Worked with the JCC team on the Next.js website",
+    ],
+    features: [
+      "News, updates and a blog",
+      "Events and conferences, each with its own page",
+      "Membership information, resources and a photo gallery",
+      "Leadership profiles and the president's statement",
+      "Language switcher",
+    ],
     description:
       "Website for the Federation of ECOWAS Licensed Customs Brokers Associations, covering news, events, membership, resources and a gallery in several languages. I built the CMS behind it.",
     image: "/projects/felcba.jpg",
@@ -179,14 +251,31 @@ export const projects: Project[] = [
     tech: ["Next.js", "CMS", "Multilingual"],
   },
   {
+    slug: "bantaba-digital",
     title: "Bantaba Digital",
     category: "Web studio · Founder",
     role: "My studio, in progress",
+    imageSize: { width: 1600, height: 739 },
+    client: "My own studio",
+    team: "Solo project",
+    status: "In progress",
+    overview:
+      "Bantaba Digital is my own web studio. It designs and builds modern websites and simple management systems for Gambian businesses, from Kotu to Brikama.",
+    challenge:
+      "Many small businesses in The Gambia rely on word of mouth and social media. Bantaba Digital gives them fast, professional websites with clear pricing and a WhatsApp-first way to ask for a quote.",
+    contributions: [
+      "Founded the studio and designed its brand and website",
+      "Built the site with Astro for speed on mobile data",
+    ],
+    features: [
+      "Services and pricing page",
+      "Showcase of example sites for a lodge, a fashion brand and a restaurant",
+      "\"Get a quote on WhatsApp\" as the main call to action",
+    ],
     description:
       "My own web studio, designing and building modern websites and simple management systems for Gambian businesses, from Kotu to Brikama.",
     image: "/projects/bantaba-digital.jpg",
-    href: "https://bantaba-digital.vercel.app/",
-    linkLabel: "Visit site",
+    privateNote: "Launching soon",
     tech: ["Astro", "Web design"],
   },
 ];
@@ -314,3 +403,41 @@ export const faq = [
 export const contact = {
   formEndpoint: "https://formspree.io/f/xjkneerw",
 };
+
+// Boutique.gm as a case study (the home page shows its own larger block, see `boutique`)
+export const boutiqueWork: Project = {
+  slug: "boutique-gm",
+  title: "Boutique.gm",
+  category: "Business software · JCC team product",
+  role: "Developer & field support",
+  description: boutique.text,
+  image: boutique.screenshot.src,
+  imageSize: { width: boutique.screenshot.width, height: boutique.screenshot.height },
+  href: boutique.href,
+  linkLabel: "Visit boutique.gm",
+  tech: ["Point of sale", "Inventory", "Multi-store"],
+  client: "Local shops across The Gambia",
+  team: "JassehCodeCamp team",
+  status: "Live",
+  overview:
+    "Boutique.gm is a business management system built by the JCC team for local shops of every kind. As part of that team, I help develop and maintain it, and I take it into the field.",
+  challenge:
+    "Many local shops still track sales and stock on paper or in spreadsheets. Boutique.gm brings sales, stock and staff together in one place, but software only helps once it is set up in the shop and the team is comfortable using it.",
+  contributions: [
+    "Help develop and maintain the system with the JCC team",
+    ...boutique.points,
+  ],
+  features: [
+    "Point of sale with an \"Open Till\" checkout",
+    "Items, inventory and live stock value",
+    "Sales, customers and suppliers",
+    "Purchases and transfers between stores",
+    "Several businesses and stores under one account",
+    "Available in English, French and Portuguese",
+  ],
+  outcome: ["10+ shops onboarded", "Staff trained on-site", "POS and attendance devices installed"],
+  gallery: boutique.photos,
+};
+
+// Everything shown on /work, in order
+export const work: Project[] = [boutiqueWork, ...projects];

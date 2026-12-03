@@ -1,16 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { ArrowRight, Copy, CornerDownLeft, ExternalLink, GraduationCap, Hash, Moon, Search } from "lucide-react";
-import { nav, profile, socials } from "@/content/site";
+import { ArrowRight, Briefcase, Copy, CornerDownLeft, ExternalLink, GraduationCap, Hash, Moon, Search } from "lucide-react";
+import { nav, profile, socials, work } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-type Action = { id: string; label: string; group: string; icon: typeof Hash; hash?: string; href?: string };
+// `to` is an internal route (may include a #hash); `href` opens an external site in a new tab
+type Action = { id: string; label: string; group: string; icon: typeof Hash; to?: string; href?: string };
 
 const actions: Action[] = [
-  ...nav.map((s) => ({ id: s.id, label: s.label, group: "Navigate", icon: Hash, hash: s.id })),
-  { id: "book", label: "Book a private class", group: "Actions", icon: GraduationCap, hash: "book-class" },
+  { id: "home", label: "Home", group: "Navigate", icon: Hash, to: "/" },
+  ...nav.map((s) => ({ id: s.section, label: s.label, group: "Navigate", icon: Hash, to: s.href })),
+  ...work.map((p) => ({ id: `work-${p.slug}`, label: p.title, group: "Case studies", icon: Briefcase, to: `/work/${p.slug}` })),
+  { id: "book", label: "Book a private class", group: "Actions", icon: GraduationCap, to: "/#book-class" },
   { id: "copy", label: "Copy email address", group: "Actions", icon: Copy },
   { id: "theme", label: "Toggle light / dark theme", group: "Actions", icon: Moon },
   ...socials.map((s) => ({ id: s.icon, label: `Open ${s.label}`, group: "Links", icon: ExternalLink, href: s.href })),
@@ -26,6 +30,8 @@ export function CommandMenu() {
   const [index, setIndex] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const { resolvedTheme, setTheme } = useTheme();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const open = useCallback(() => {
     setQuery("");
@@ -59,7 +65,11 @@ export function CommandMenu() {
 
   const run = (action: Action) => {
     close();
-    if (action.hash) window.location.hash = action.hash;
+    if (action.to) {
+      // Same-page hashes use location.hash so listeners (e.g. the contact form) see the change
+      if (pathname === "/" && action.to.startsWith("/#")) window.location.hash = action.to.slice(2);
+      else router.push(action.to);
+    }
     else if (action.href) window.open(action.href, "_blank", "noopener,noreferrer");
     else if (action.id === "theme") setTheme(resolvedTheme === "dark" ? "light" : "dark");
     else if (action.id === "copy")
@@ -139,7 +149,7 @@ export function CommandMenu() {
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   <span className="flex-1">{action.label}</span>
                   {i === active &&
-                    (action.group === "Navigate" ? (
+                    (action.group !== "Actions" && action.group !== "Links" ? (
                       <ArrowRight className="h-4 w-4 text-subtle" aria-hidden="true" />
                     ) : (
                       <CornerDownLeft className="h-4 w-4 text-subtle" aria-hidden="true" />

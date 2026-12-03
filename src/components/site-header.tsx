@@ -1,28 +1,30 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Command, Menu, Search, X } from "lucide-react";
 import { OPEN_COMMAND_MENU } from "@/components/command-menu";
 import { ThemeToggle } from "@/components/theme";
 import { nav, profile } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Section currently in view, and whether the page has scrolled away from the top. */
-function useScrollState() {
-  const [active, setActive] = useState<string>("");
+/** Home-page section in view (scroll-spy), and whether the page has scrolled away from the top. */
+function useScrollState(onHome: boolean) {
+  const [section, setSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 8);
+      if (!onHome) return;
       const marker = window.scrollY + window.innerHeight * 0.35;
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current = "";
-      for (const { id } of nav) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= marker) current = id;
+      for (const item of nav) {
+        const el = document.getElementById(item.section);
+        if (el && el.offsetTop <= marker) current = item.section;
       }
-      setActive(atBottom ? nav[nav.length - 1].id : current);
+      setSection(atBottom ? nav[nav.length - 1].section : current);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -31,18 +33,24 @@ function useScrollState() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
-  return { active, scrolled };
+  }, [onHome]);
+  return { section: onHome ? section : "", scrolled };
 }
 
 export function SiteHeader() {
-  const { active, scrolled } = useScrollState();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const { section, scrolled } = useScrollState(onHome);
   const [open, setOpen] = useState(false);
   const isMac = useSyncExternalStore(
     () => () => {},
     () => /Mac|iPhone|iPad/.test(navigator.platform),
     () => false,
   );
+
+  // On the home page, follow the scroll; on other pages, match the route (e.g. /work/felcba -> Work)
+  const isActive = (item: (typeof nav)[number]) =>
+    onHome ? section === item.section : !item.href.startsWith("/#") && pathname.startsWith(item.href);
 
   return (
     <header
@@ -52,24 +60,24 @@ export function SiteHeader() {
       )}
     >
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-4">
-        <a href="#top" className="text-[17px] font-extrabold tracking-tight">
+        <Link href="/" className="text-[17px] font-extrabold tracking-tight">
           {profile.logo}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {nav.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={active === id ? "location" : undefined}
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={isActive(item) ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  active === id ? "bg-primary/12 text-accent" : "text-muted hover:text-foreground",
+                  isActive(item) ? "bg-primary/12 text-accent" : "text-muted hover:text-foreground",
                 )}
               >
-                {label}
-              </a>
+                {item.label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -87,12 +95,12 @@ export function SiteHeader() {
             </kbd>
           </button>
           <ThemeToggle />
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-ink transition hover:brightness-110 sm:inline-block"
           >
             Let&apos;s talk
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -107,32 +115,29 @@ export function SiteHeader() {
       </nav>
 
       {open && (
-        <ul
-          id="mobile-nav"
-          className="mx-auto max-w-6xl space-y-1 pb-4 lg:hidden"
-        >
-          {nav.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
+        <ul id="mobile-nav" className="mx-auto max-w-6xl space-y-1 pb-4 lg:hidden">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
                   "block rounded-xl px-4 py-3 font-medium",
-                  active === id ? "bg-primary/12 text-accent" : "text-muted",
+                  isActive(item) ? "bg-primary/12 text-accent" : "text-muted",
                 )}
               >
-                {label}
-              </a>
+                {item.label}
+              </Link>
             </li>
           ))}
           <li className="p-1">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="block rounded-xl bg-primary py-3 text-center font-bold text-primary-ink"
             >
               Let&apos;s talk
-            </a>
+            </Link>
           </li>
         </ul>
       )}

@@ -3,11 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-screen items-center justify-center px-4">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[600px] bg-[radial-gradient(ellipse_60%_60%_at_50%_-10%,var(--backdrop),transparent_70%)]"
-      />
+    <main id="main" className="flex min-h-[70vh] items-center justify-center px-4 py-16">
       <div className="w-full max-w-md">
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-code shadow-2xl shadow-black/30">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
