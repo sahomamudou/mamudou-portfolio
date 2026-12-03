@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Backdrop: one soft, static light at the top of every page */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[820px] bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,var(--backdrop),transparent_70%)]"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[820px] print:hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,var(--backdrop),transparent_70%)]"
           />
           <ScrollProgress />
           <SiteHeader />

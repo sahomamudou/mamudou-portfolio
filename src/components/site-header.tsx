@@ -18,13 +18,12 @@ function useScrollState(onHome: boolean) {
       setScrolled(window.scrollY > 8);
       if (!onHome) return;
       const marker = window.scrollY + window.innerHeight * 0.35;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current = "";
       for (const item of nav) {
         const el = document.getElementById(item.section);
         if (el && el.offsetTop <= marker) current = item.section;
       }
-      setSection(atBottom ? nav[nav.length - 1].section : current);
+      setSection(current);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -55,7 +54,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 px-4 transition-colors duration-300 sm:px-6",
+        "sticky top-0 z-40 px-4 transition-colors duration-300 print:hidden sm:px-6",
         scrolled || open ? "bg-background/80 backdrop-blur-xl" : "bg-transparent",
       )}
     >

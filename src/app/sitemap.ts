@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { cheatSheets } from "@/content/learn";
 import { work } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -7,6 +8,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/work`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/classes`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/learn`, changeFrequency: "monthly", priority: 0.9 },
+    ...["roadmap", "cheatsheets", "projects", "resources"].map((page) => ({
+      url: `${siteUrl}/learn/${page}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...cheatSheets.map((sheet) => ({
+      url: `${siteUrl}/learn/cheatsheets/${sheet.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: `${siteUrl}/videos`, changeFrequency: "weekly", priority: 0.7 },
     ...work.map((project) => ({
       url: `${siteUrl}/work/${project.slug}`,

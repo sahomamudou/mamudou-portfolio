@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { CopyrightYear } from "@/components/copyright-year";
 import { SocialLinks } from "@/components/social-links";
-import { nav, profile, work } from "@/content/site";
+import { allPages, profile, work } from "@/content/site";
 
 const linkClass = "text-sm text-muted transition-colors hover:text-accent";
 
 /** Site-wide footer with a small sitemap. */
 export function SiteFooter() {
   return (
-    <footer className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6">
+    <footer className="print:hidden mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6">
       <div className="grid gap-10 border-t border-border pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="text-[17px] font-extrabold tracking-tight">
@@ -26,12 +26,7 @@ export function SiteFooter() {
         <nav aria-label="Pages">
           <p className="font-mono text-xs text-subtle">pages/</p>
           <ul className="mt-3 space-y-2">
-            <li>
-              <Link href="/" className={linkClass}>
-                Home
-              </Link>
-            </li>
-            {nav.map((item) => (
+            {allPages.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
                   {item.label}

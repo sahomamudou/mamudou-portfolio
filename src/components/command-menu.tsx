@@ -4,15 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { ArrowRight, Briefcase, Copy, CornerDownLeft, ExternalLink, GraduationCap, Hash, Moon, Search } from "lucide-react";
-import { nav, profile, socials, work } from "@/content/site";
+import { allPages, profile, socials, work } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 // `to` is an internal route (may include a #hash); `href` opens an external site in a new tab
 type Action = { id: string; label: string; group: string; icon: typeof Hash; to?: string; href?: string };
 
 const actions: Action[] = [
-  { id: "home", label: "Home", group: "Navigate", icon: Hash, to: "/" },
-  ...nav.map((s) => ({ id: s.section, label: s.label, group: "Navigate", icon: Hash, to: s.href })),
+  ...allPages.map((p) => ({ id: `page-${p.href}`, label: p.label, group: "Navigate", icon: Hash, to: p.href })),
+  { id: "roadmap", label: "Learning roadmap", group: "Learn", icon: Hash, to: "/learn/roadmap" },
+  { id: "cheatsheets", label: "Cheat sheets", group: "Learn", icon: Hash, to: "/learn/cheatsheets" },
+  { id: "ideas", label: "Project ideas", group: "Learn", icon: Hash, to: "/learn/projects" },
+  { id: "resources", label: "Free resources", group: "Learn", icon: Hash, to: "/learn/resources" },
   ...work.map((p) => ({ id: `work-${p.slug}`, label: p.title, group: "Case studies", icon: Briefcase, to: `/work/${p.slug}` })),
   { id: "book", label: "Book a private class", group: "Actions", icon: GraduationCap, to: "/classes#book" },
   { id: "copy", label: "Copy email address", group: "Actions", icon: Copy },

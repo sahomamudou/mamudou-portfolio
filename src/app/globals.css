@@ -164,3 +164,26 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Printing (e.g. cheat sheets): always the light theme, everything visible, no site chrome */
+@media print {
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #07120f;
+    --muted: #333d3b;
+    --subtle: #4b5855;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --border: rgb(7 18 15 / 0.2);
+    --accent: #0b6560;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    color-scheme: light;
+  }
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}

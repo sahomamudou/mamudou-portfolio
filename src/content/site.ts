@@ -25,11 +25,18 @@ export const profile = {
 export const nav = [
   { label: "About", href: "/#about", section: "about" },
   { label: "Work", href: "/work", section: "work" },
-  { label: "Videos", href: "/videos", section: "videos" },
   { label: "Classes", href: "/classes", section: "classes" },
-  { label: "Testimonials", href: "/#testimonials", section: "testimonials" },
-  { label: "Contact", href: "/#contact", section: "contact" },
+  { label: "Learn", href: "/learn", section: "learn" },
+  { label: "Videos", href: "/videos", section: "videos" },
 ] as const;
+
+// Every page, for the footer and the Ctrl+K menu
+export const allPages = [
+  { label: "Home", href: "/" },
+  ...nav.map(({ label, href }) => ({ label, href })),
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Contact", href: "/#contact" },
+];
 
 // WhatsApp: `number` is shown to people, `link` opens a chat (wa.me needs the digits only)
 const whatsappDigits = "2205895636";
