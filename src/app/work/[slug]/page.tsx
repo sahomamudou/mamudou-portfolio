@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, LayoutGrid, Lock } from "lucide-react";
 import { GlowCard } from "@/components/interactive";
 import { Reveal } from "@/components/reveal";
 import { BrowserFrame, RoleBadge, TechList } from "@/components/ui";
@@ -61,6 +61,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const index = work.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = work[index];
+  const prev = work[(index - 1 + work.length) % work.length];
   const next = work[(index + 1) % work.length];
 
   const present = sections.filter(
@@ -207,17 +208,39 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </div>
 
-      {/* Next project */}
-      <Link href={`/work/${next.slug}`} className="group mt-20 block">
-        <GlowCard className="flex items-center justify-between gap-6 p-6 transition-colors group-hover:border-accent/40 sm:p-8">
-          <div>
-            <p className="font-mono text-xs text-subtle">next project/</p>
-            <p className="mt-2 text-2xl font-extrabold tracking-tight">{next.title}</p>
-            <p className="mt-1 text-sm text-muted">{next.category}</p>
-          </div>
-          <ArrowRight className="h-6 w-6 shrink-0 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </GlowCard>
-      </Link>
+      {/* Move between projects, or go back to the list */}
+      <nav aria-label="More projects" className="mt-20 border-t border-border pt-10">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Link href={`/work/${prev.slug}`} className="group block">
+            <GlowCard className="flex h-full items-center gap-5 p-6 transition-colors group-hover:border-accent/40">
+              <ArrowLeft className="h-5 w-5 shrink-0 text-accent transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+              <div>
+                <p className="font-mono text-xs text-subtle">previous project/</p>
+                <p className="mt-1.5 text-xl font-extrabold tracking-tight">{prev.title}</p>
+                <p className="mt-0.5 text-sm text-muted">{prev.category}</p>
+              </div>
+            </GlowCard>
+          </Link>
+          <Link href={`/work/${next.slug}`} className="group block">
+            <GlowCard className="flex h-full items-center justify-end gap-5 p-6 text-right transition-colors group-hover:border-accent/40">
+              <div>
+                <p className="font-mono text-xs text-subtle">next project/</p>
+                <p className="mt-1.5 text-xl font-extrabold tracking-tight">{next.title}</p>
+                <p className="mt-0.5 text-sm text-muted">{next.category}</p>
+              </div>
+              <ArrowRight className="h-5 w-5 shrink-0 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </GlowCard>
+          </Link>
+        </div>
+        <p className="mt-8 text-center">
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" /> Back to all work
+          </Link>
+        </p>
+      </nav>
     </main>
   );
 }
