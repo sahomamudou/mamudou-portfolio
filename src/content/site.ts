@@ -20,25 +20,36 @@ export const profile = {
   resume: null as string | null,
 };
 
-// Main navigation. `section` is the matching section id on the home page (used to highlight
-// the link while scrolling there); `href` is where the link goes from any page.
-export const nav = [
+// Main navigation. A link item has `href` (where it goes from any page) and, for home-page
+// sections, `section` (the section id, used to highlight the link while scrolling there).
+// A group item opens a small dropdown menu.
+export type NavLink = { label: string; href: string; section?: string; text?: string };
+export type NavGroup = { label: string; items: NavLink[] };
+export type NavItem = NavLink | NavGroup;
+export const isGroup = (item: NavItem): item is NavGroup => "items" in item;
+
+export const nav: NavItem[] = [
   { label: "About", href: "/#about", section: "about" },
   { label: "Work", href: "/work", section: "work" },
   { label: "Classes", href: "/classes", section: "classes" },
-  { label: "Learn", href: "/learn", section: "learn" },
-  { label: "Videos", href: "/videos", section: "videos" },
-  { label: "Notes", href: "/notes", section: "notes" },
-] as const;
+  {
+    label: "Resources",
+    items: [
+      { label: "Learning hub", href: "/learn", text: "Roadmap, cheat sheets and project ideas" },
+      { label: "Videos", href: "/videos", text: "Tutorials and walkthroughs" },
+      { label: "Notes", href: "/notes", text: "Short articles on code and teaching" },
+      { label: "Uses", href: "/uses", text: "My laptop, editor and tools" },
+      { label: "Now", href: "/now", text: "What I'm working on" },
+    ],
+  },
+  { label: "Testimonials", href: "/#testimonials", section: "testimonials" },
+  { label: "Contact", href: "/#contact", section: "contact" },
+];
 
-// Every page, for the footer and the Ctrl+K menu
-export const allPages = [
+// Every page as a flat list (for the Ctrl+K menu)
+export const allPages: NavLink[] = [
   { label: "Home", href: "/" },
-  ...nav.map(({ label, href }) => ({ label, href })),
-  { label: "Now", href: "/now" },
-  { label: "Uses", href: "/uses" },
-  { label: "Testimonials", href: "/#testimonials" },
-  { label: "Contact", href: "/#contact" },
+  ...nav.flatMap((item) => (isGroup(item) ? item.items : [item])),
 ];
 
 // WhatsApp: `number` is shown to people, `link` opens a chat (wa.me needs the digits only)

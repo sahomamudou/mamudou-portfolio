@@ -10,6 +10,7 @@
 //   - every #section link points to an element that exists on the target page
 //   - every image loads
 //   - every page has a <title>, a description, one <h1> and a "main" landmark
+//   - every page's top menu has the same links as the home page's
 //   - external links respond (reported as warnings, since other sites can be slow or block bots)
 
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
@@ -68,6 +69,22 @@ function checkBasics(path, html) {
   }
 }
 
+// The main menu (header) must offer the same links on every page
+let homeMenu = null;
+function menuLinks(html) {
+  const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? "";
+  return new Set(attrs(header, "a", "href"));
+}
+function checkMenu(path, html) {
+  const links = menuLinks(html);
+  if (path === "/") {
+    homeMenu = links;
+    return;
+  }
+  if (!homeMenu) return;
+  for (const href of homeMenu) if (!links.has(href)) errors.push(`${path}: top menu is missing the link ${href} (present on the home page)`);
+}
+
 async function crawl() {
   // Start from the sitemap plus the home page
   const sitemap = await (await get(`${base}/sitemap.xml`)).text();
@@ -83,6 +100,7 @@ async function crawl() {
     const html = await loadPage(path, from);
     if (!html) continue;
     checkBasics(path, html);
+    checkMenu(path, html);
 
     for (const href of attrs(html, "a", "href")) {
       if (href.startsWith("mailto:") || href.startsWith("tel:")) continue;
